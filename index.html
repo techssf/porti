@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vamos construir o teu portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);
+            border-radius: 24px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .progress-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e8e8e8;
+            z-index: 100;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 100px;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 32px;
+            padding: 48px;
+            border-radius: 20px;
+            border: 1px solid #e8e8e8;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-emoji {
+            font-size: 2.5em;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 1.05em;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .question {
+            margin-bottom: 36px;
+        }
+
+        .question-label {
+            display: block;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .question-hint {
+            display: block;
+            font-size: 0.9em;
+            color: #999;
+            font-weight: 400;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            background: #fafafa;
+            color: #1a1a1a;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.08);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: #fafafa;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1em;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #667eea;
+            background: white;
+            transform: translateX(4px);
+        }
+
+        .radio-option input:checked + *,
+        .checkbox-option input:checked + * {
+            font-weight: 600;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .project-item {
+            background: #fafafa;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 2px solid #e8e8e8;
+            position: relative;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+
+        .project-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .project-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .add-project-btn {
+            background: white;
+            color: #667eea;
+            border: 2px dashed #667eea;
+            padding: 16px 32px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 24px auto;
+            justify-content: center;
+        }
+
+        .add-project-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .save-button {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 36px;
+            font-size: 1.05em;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .save-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .save-button:active {
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            position: fixed;
+            top: 32px;
+            right: 32px;
+            background: white;
+            color: #1a1a1a;
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            display: none;
+            z-index: 1001;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid #4ade80;
+            font-weight: 600;
+        }
+
+        .success-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-right: 12px;
+            position: relative;
+            vertical-align: middle;
+        }
+
+        .success-icon::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 700;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(500px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 32px 24px;
+            }
+
+            .save-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 16px 28px;
+                font-size: 0.95em;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item {
+                padding: 24px 20px;
+            }
+        }
+
+        ::placeholder {
+            color: #aaa;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Vamos construir o teu portfolio ✨</h1>
+            <p>Responde com calma. Cada resposta ajuda a criar algo único e que realmente representa quem tu és.</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progresso</span>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <form id="portfolioForm">
+            <!-- Seção 1: Identidade & Posicionamento -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">👤</span>
+                    <h2 class="section-title">Identidade & Posicionamento</h2>
+                    <p class="section-subtitle">Como queres ser visto e reconhecido no mundo tech?</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">
+                        Nome completo
+                        <span class="question-hint">Como queres que apareça no site?</span>
+                    </label>
+                    <input type="text" name="nome_completo" placeholder="João Silva" required>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Slogan ou tagline
+                        <span class="question-hint">Uma frase que capture a tua essência (opcional)</span>
+                    </label>
+                    <input type="text" name="slogan" placeholder="Construindo sistemas que importam">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Como te defines hoje?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="definicao" value="Engenheiro de software">
+                            <span>Engenheiro de software</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="definicao" value="Estudante">
+                            <span>Estudante</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="definicao" value="Criador de produtos">
+                            <span>Criador de produtos</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="definicao" value="Fundador">
+                            <span>Fundador</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Quem és tu profissionalmente?
+                        <span class="question-hint">Em uma frase curta e honesta</span>
+                    </label>
+                    <input type="text" name="quem_es" placeholder="Sou um engenheiro apaixonado por resolver problemas reais">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Que tipo de problema gostas de resolver?
+                        <span class="question-hint">O que te faz acordar com vontade de programar?</span>
+                    </label>
+                    <input type="text" name="problema_resolver" placeholder="Adoro criar soluções que facilitam a vida das pessoas">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Qual tom preferes para o teu site?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="tom" value="Mais técnico">
+                            <span>Mais técnico e directo</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tom" value="Mais humano">
+                            <span>Mais humano e acessível</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tom" value="Equilíbrio dos dois">
+                            <span>Equilíbrio perfeito dos dois</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Como queres que o site seja percebido?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="tipo_site" value="Pessoal">
+                            <span>Pessoal e autêntico</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tipo_site" value="Profissional">
+                            <span>Profissional e corporativo</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tipo_site" value="Marca pessoal">
+                            <span>Marca pessoal (futuro negócio)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 2: Objetivo do Site -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">🎯</span>
+                    <h2 class="section-title">Objetivo do Site</h2>
+                    <p class="section-subtitle">O que queres alcançar com o teu portfolio?</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Para que serve este site?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="objetivo_site" value="Arrumar emprego">
+                            <span>Arrumar emprego</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="objetivo_site" value="Freelance">
+                            <span>Conseguir projectos freelance</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="objetivo_site" value="Startup">
+                            <span>Promover minha startup</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="objetivo_site" value="Networking">
+                            <span>Fazer networking</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="objetivo_site" value="Conteúdo">
+                            <span>Partilhar conteúdo (blog/palestras)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Quem é o teu público principal?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="publico" value="Recrutadores">
+                            <span>Recrutadores e RH</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="publico" value="Engenheiros">
+                            <span>Outros engenheiros</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="publico" value="Investidores">
+                            <span>Investidores</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="publico" value="Comunidade open source">
+                            <span>Comunidade open source</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que queres que as pessoas façam ao visitar o teu site?
+                        <span class="question-hint">A acção principal que esperas</span>
+                    </label>
+                    <textarea name="acao_desejada" placeholder="Quero que entrem em contacto comigo para oportunidades de trabalho..."></textarea>
+                </div>
+            </div>
+
+            <!-- Seção 3: Sobre Ti -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">💭</span>
+                    <h2 class="section-title">A Tua História</h2>
+                    <p class="section-subtitle">As pessoas conectam-se com histórias, não apenas com CVs</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">
+                        Como começou o teu interesse por tecnologia?
+                        <span class="question-hint">Conta-nos a história, não tenhas pressa</span>
+                    </label>
+                    <textarea name="inicio_interesse" placeholder="Comecei quando tinha 14 anos e o meu irmão me mostrou..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Qual foi o momento decisivo?
+                        <span class="question-hint">Quando decidiste "vou seguir isto a sério"</span>
+                    </label>
+                    <textarea name="momento_decisao" placeholder="Foi quando consegui criar o meu primeiro..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Quais são os teus valores como engenheiro?
+                        <span class="question-hint">O que é não-negociável para ti?</span>
+                    </label>
+                    <textarea name="valores" placeholder="Acredito em código limpo, colaboração..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que te torna diferente?
+                        <span class="question-hint">Não precisas ser modesto aqui</span>
+                    </label>
+                    <textarea name="diferencial" placeholder="Tenho uma perspectiva única porque..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Como preferes trabalhar?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="estilo_trabalho" value="Sozinho">
+                            <span>Sozinho, no meu ritmo</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="estilo_trabalho" value="Em equipa">
+                            <span>Em equipa, colaborando</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="estilo_trabalho" value="Liderando">
+                            <span>Liderando e mentorando</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que não gostas de fazer como programador?
+                        <span class="question-hint">Está tudo bem ter preferências</span>
+                    </label>
+                    <textarea name="nao_gosta" placeholder="Não sou fã de..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Onde te vês daqui a 5 anos?
+                        <span class="question-hint">Sonha alto, mas sê realista</span>
+                    </label>
+                    <textarea name="futuro_5anos" placeholder="Quero estar a liderar..."></textarea>
+                </div>
+            </div>
+
+            <!-- Seção 4: Formação & Educação -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">🎓</span>
+                    <h2 class="section-title">Formação & Educação</h2>
+                    <p class="section-subtitle">O teu percurso de aprendizagem</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">
+                        Formação académica
+                        <span class="question-hint">Instituições, cursos, datas</span>
+                    </label>
+                    <textarea name="formacao_academica" placeholder="Universidade Agostinho Neto - Engenharia Informática (2020-2024)"></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        42 Luanda - Projetos mais marcantes
+                        <span class="question-hint">Quais projetos te desafiaram mais?</span>
+                    </label>
+                    <textarea name="projetos_42" placeholder="O projeto minishell foi intenso porque..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que a 42 te ensinou de diferente?
+                        <span class="question-hint">Além do código</span>
+                    </label>
+                    <textarea name="aprendizado_42" placeholder="Aprendi a aprender sozinho, a colaborar..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Certificações
+                        <span class="question-hint">Se tiveres alguma</span>
+                    </label>
+                    <textarea name="certificacoes" placeholder="AWS Certified Developer, etc..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Cursos online relevantes
+                    </label>
+                    <textarea name="cursos_online" placeholder="Completei o CS50 da Harvard..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que aprendeste sozinho?
+                        <span class="question-hint">Autoestudo é uma skill valiosa</span>
+                    </label>
+                    <textarea name="autoestudo" placeholder="Aprendi React sozinho através de..."></textarea>
+                </div>
+            </div>
+
+            <!-- Seção 5: Experiência Profissional -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">💼</span>
+                    <h2 class="section-title">Experiência Profissional</h2>
+                    <p class="section-subtitle">Onde já trabalhaste e o que aprendeste</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">
+                        Experiências profissionais
+                        <span class="question-hint">Empresas, datas, contexto</span>
+                    </label>
+                    <textarea name="experiencia_profissional" placeholder="Trabalhei na Empresa X como desenvolvedor junior (2023-2024)..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Funções e responsabilidades</label>
+                    <textarea name="funcoes" placeholder="Era responsável por..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Tecnologias usadas
+                        <span class="question-hint">Por experiência ou projecto</span>
+                    </label>
+                    <textarea name="tecnologias_experiencia" placeholder="Na Empresa X usei React, Node.js, PostgreSQL..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Projetos mais desafiadores
+                        <span class="question-hint">O que te tirou o sono?</span>
+                    </label>
+                    <textarea name="projetos_desafiadores" placeholder="O projeto mais difícil foi quando tive que migrar..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Experiência em liderança</label>
+                    <textarea name="lideranca" placeholder="Já liderei uma equipa de 3 developers junior..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Experiência em produção real
+                        <span class="question-hint">Users reais, servidores, clientes</span>
+                    </label>
+                    <textarea name="producao_real" placeholder="Já geri aplicações com 10k+ users ativos..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que aprendeste com os erros?
+                        <span class="question-hint">Todos erramos, o que importa é o que aprendemos</span>
+                    </label>
+                    <textarea name="aprendizado_erros" placeholder="Uma vez derrubei a produção e aprendi que..."></textarea>
+                </div>
+            </div>
+
+            <!-- Seção 6: Projetos -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">🚀</span>
+                    <h2 class="section-title">Os Teus Projetos</h2>
+                    <p class="section-subtitle">Mostra o que já criaste - esta é a parte mais importante!</p>
+                </div>
+                
+                <div id="projectsContainer">
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div class="project-number">1</div>
+                            <div class="project-title">Projeto Principal</div>
+                        </div>
+                        
+                        <div class="question">
+                            <label class="question-label">Nome do projeto</label>
+                            <input type="text" name="projeto_1_nome" placeholder="TaskMaster">
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">
+                                Que problema resolve?
+                                <span class="question-hint">Sê específico</span>
+                            </label>
+                            <textarea name="projeto_1_problema" placeholder="Ajuda equipas remotas a gerir tarefas de forma visual..."></textarea>
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">Por que criaste este projeto?</label>
+                            <textarea name="projeto_1_motivo" placeholder="Vi que a minha equipa estava a ter dificuldades..."></textarea>
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">Tecnologias usadas</label>
+                            <input type="text" name="projeto_1_tecnologias" placeholder="React, Node.js, MongoDB, Docker">
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">Maior desafio técnico</label>
+                            <textarea name="projeto_1_desafio" placeholder="O maior desafio foi implementar o sistema de..."></textarea>
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">O que aprendeste?</label>
+                            <textarea name="projeto_1_aprendizado" placeholder="Aprendi a importância de..."></textarea>
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">Está em produção?</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="projeto_1_producao" value="Sim">
+                                    <span>Sim, está no ar!</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="projeto_1_producao" value="Não">
+                                    <span>Não, ainda em desenvolvimento</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">O código é:</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="projeto_1_codigo" value="Público">
+                                    <span>Público (open source)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="projeto_1_codigo" value="Privado">
+                                    <span>Privado</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">Link do projeto</label>
+                            <input type="url" name="projeto_1_link" placeholder="https://github.com/teu-user/projeto">
+                        </div>
+
+                        <div class="question">
+                            <label class="question-label">
+                                Se tivesses mais tempo, o que melhorarias?
+                            </label>
+                            <textarea name="projeto_1_melhorias" placeholder="Gostaria de adicionar..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="add-project-btn" onclick="addProject()">
+                    <span>+</span> Adicionar outro projeto
+                </button>
+            </div>
+
+            <!-- Seção 7: Tecnologias & Skills -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">⚡</span>
+                    <h2 class="section-title">Skills & Tecnologias</h2>
+                    <p class="section-subtitle">O teu arsenal técnico</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">
+                        Linguagens principais
+                        <span class="question-hint">Por ordem de domínio</span>
+                    </label>
+                    <input type="text" name="linguagens_principais" placeholder="Python, JavaScript, C">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Linguagens secundárias</label>
+                    <input type="text" name="linguagens_secundarias" placeholder="Java, Go, Rust">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Sistemas operacionais</label>
+                    <input type="text" name="sistemas_operacionais" placeholder="Linux (Ubuntu, Arch), macOS">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Cloud & Infraestrutura</label>
+                    <input type="text" name="cloud" placeholder="AWS, Google Cloud, DigitalOcean">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">DevOps & Ferramentas</label>
+                    <input type="text" name="devops" placeholder="Docker, Kubernetes, CI/CD, GitHub Actions">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        IA / Machine Learning
+                        <span class="question-hint">Sê honesto sobre o que realmente sabes fazer</span>
+                    </label>
+                    <textarea name="ia_ml" placeholder="Tenho experiência com TensorFlow, trabalhei em projetos de..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Bases de dados</label>
+                    <input type="text" name="bases_dados" placeholder="PostgreSQL, MongoDB, Redis">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Redes / Sistemas / Baixo nível</label>
+                    <input type="text" name="redes_sistemas" placeholder="TCP/IP, sockets, sistemas distribuídos">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que estás a aprender agora?
+                        <span class="question-hint">Mostra que estás sempre a evoluir</span>
+                    </label>
+                    <input type="text" name="aprendendo_agora" placeholder="Rust e WebAssembly">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">O que queres aprender a seguir?</label>
+                    <input type="text" name="aprender_seguir" placeholder="Kubernetes avançado, arquitetura de microsserviços">
+                </div>
+            </div>
+
+            <!-- Seção 8: Open Source & Comunidade -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">🌍</span>
+                    <h2 class="section-title">Open Source & Comunidade</h2>
+                    <p class="section-subtitle">Como contribuis para o ecossistema tech</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Projetos open source que contribuiste</label>
+                    <textarea name="opensource_contribuicoes" placeholder="Contribuí para o React com correções de bugs..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        O que significa FOSS para ti?
+                        <span class="question-hint">Free and Open Source Software</span>
+                    </label>
+                    <textarea name="significado_foss" placeholder="Para mim, FOSS representa..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Os teus projetos open source</label>
+                    <textarea name="projetos_opensource" placeholder="Criei e mantenho o projeto X com 500+ stars..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Gostas de mentorar e ensinar?</label>
+                    <textarea name="mentoria" placeholder="Sim! Adoro ajudar developers iniciantes porque..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Participação em comunidades</label>
+                    <textarea name="comunidades" placeholder="Participo activamente no Discord da 42, já fui a 3 hackathons..."></textarea>
+                </div>
+            </div>
+
+            <!-- Seção 9: Impacto Social & Visão -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">🇦🇴</span>
+                    <h2 class="section-title">Visão & Impacto</h2>
+                    <p class="section-subtitle">O que queres mudar com tecnologia</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">
+                        Que problemas em Angola queres resolver?
+                        <span class="question-hint">Pensa grande</span>
+                    </label>
+                    <textarea name="problemas_angola" placeholder="Vejo que há uma lacuna em..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Tens alguma ideia de startup?
+                        <span class="question-hint">Mesmo que ainda não esteja pronta</span>
+                    </label>
+                    <textarea name="ideia_startup" placeholder="Tenho pensado em criar uma plataforma que..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">O que te move mais?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="preferencia" value="Impacto social">
+                            <span>Impacto social</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="preferencia" value="Retorno financeiro">
+                            <span>Retorno financeiro</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="preferencia" value="Ambos">
+                            <span>Ambos equilibradamente</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Se tivesses financiamento hoje, o que criarias?
+                        <span class="question-hint">Deixa a imaginação fluir</span>
+                    </label>
+                    <textarea name="com_financiamento" placeholder="Criaria uma empresa que..."></textarea>
+                </div>
+            </div>
+
+            <!-- Seção 10: Conteúdo & Marca Pessoal -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">✍️</span>
+                    <h2 class="section-title">Conteúdo & Marca Pessoal</h2>
+                    <p class="section-subtitle">Como queres partilhar conhecimento</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Queres ter um blog no site?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="blog" value="Sim">
+                            <span>Sim, quero escrever!</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="blog" value="Não">
+                            <span>Não, prefiro focar noutras coisas</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">
+                        Sobre o que escreveria?
+                    </label>
+                    <textarea name="temas_blog" placeholder="Tutoriais sobre desenvolvimento web, experiências na 42..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Interesse em dar palestras?</label>
+                    <textarea name="palestras" placeholder="Sim, gostaria de falar sobre..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Em que idiomas queres o site?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="idiomas" value="Português">
+                            <span>Português</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="idiomas" value="Inglês">
+                            <span>Inglês</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="idiomas" value="Francês">
+                            <span>Francês</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Tipo de conteúdo no site</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="historia" value="História pessoal">
+                            <span>História pessoal e jornada</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="historia" value="Só técnica">
+                            <span>Apenas técnico e profissional</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="historia" value="Ambas">
+                            <span>Mistura dos dois</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 11: Design & Estilo -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">🎨</span>
+                    <h2 class="section-title">Design & Estética</h2>
+                    <p class="section-subtitle">Como deve parecer o teu site</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Estilo visual preferido</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="estilo_design" value="Minimalista">
+                            <span>Minimalista e clean</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="estilo_design" value="Técnico">
+                            <span>Técnico (terminal-style)</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="estilo_design" value="Criativo">
+                            <span>Criativo e ousado</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="estilo_design" value="Dark">
+                            <span>Dark mode</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="estilo_design" value="Light">
+                            <span>Light mode</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção 12: Contacto & Redes -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-emoji">📫</span>
+                    <h2 class="section-title">Contacto & Redes Sociais</h2>
+                    <p class="section-subtitle">Como as pessoas podem chegar até ti</p>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Email profissional</label>
+                    <input type="email" name="email" placeholder="teu.nome@email.com">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">GitHub</label>
+                    <input type="url" name="github" placeholder="https://github.com/teu-username">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">LinkedIn</label>
+                    <input type="url" name="linkedin" placeholder="https://linkedin.com/in/teu-perfil">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Twitter / X</label>
+                    <input type="url" name="twitter" placeholder="https://twitter.com/teu-handle">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Discord / Telegram</label>
+                    <input type="text" name="discord_telegram" placeholder="@teu-username">
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <button type="button" class="save-button" onclick="saveToJSON()">
+        <span>💾</span> Salvar Respostas
+    </button>
+    
+    <div class="success-message" id="successMessage">
+        <span class="success-icon"></span>
+        Dados salvos com sucesso!
+    </div>
+
+    <script>
+        let projectCount = 1;
+
+        function addProject() {
+            projectCount++;
+            const container = document.getElementById('projectsContainer');
+            const newProject = document.createElement('div');
+            newProject.className = 'project-item';
+            newProject.innerHTML = `
+                <div class="project-header">
+                    <div class="project-number">${projectCount}</div>
+                    <div class="project-title">Projeto ${projectCount}</div>
+                </div>
+                
+                <div class="question">
+                    <label class="question-label">Nome do projeto</label>
+                    <input type="text" name="projeto_${projectCount}_nome">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Que problema resolve?</label>
+                    <textarea name="projeto_${projectCount}_problema"></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Por que criaste este projeto?</label>
+                    <textarea name="projeto_${projectCount}_motivo"></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Tecnologias usadas</label>
+                    <input type="text" name="projeto_${projectCount}_tecnologias">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Maior desafio técnico</label>
+                    <textarea name="projeto_${projectCount}_desafio"></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">O que aprendeste?</label>
+                    <textarea name="projeto_${projectCount}_aprendizado"></textarea>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Está em produção?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="projeto_${projectCount}_producao" value="Sim">
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="projeto_${projectCount}_producao" value="Não">
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">O código é:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="projeto_${projectCount}_codigo" value="Público">
+                            <span>Público</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="projeto_${projectCount}_codigo" value="Privado">
+                            <span>Privado</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Link do projeto</label>
+                    <input type="url" name="projeto_${projectCount}_link">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">Se tivesses mais tempo, o que melhorarias?</label>
+                    <textarea name="projeto_${projectCount}_melhorias"></textarea>
+                </div>
+            `;
+            container.appendChild(newProject);
+            newProject.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            updateProgress();
+        }
+
+        function saveToJSON() {
+            const form = document.getElementById('portfolioForm');
+            const formData = new FormData(form);
+            
+            // Mapeamento de perguntas
+            const perguntas = {
+                // Seção 1: Identidade & Posicionamento
+                "1": "Nome completo (como queres que apareça no site)?",
+                "2": "Queres usar um slogan?",
+                "3": "Como te defines hoje?",
+                "4": "Em uma frase curta: quem és tu profissionalmente?",
+                "5": "Em uma frase: que problema gostas de resolver?",
+                "6": "Preferes um tom:",
+                "7": "Queres que o site seja:",
+                
+                // Seção 2: Objetivo do Site
+                "8": "Para que serve o site?",
+                "9": "Quem é o público principal?",
+                "10": "O que tu queres que a pessoa faça ao entrar no site?",
+                
+                // Seção 3: Sobre Ti
+                "11": "Como começou o teu interesse por tecnologia?",
+                "12": "Qual foi o momento em que decidiste 'vou seguir isto a sério'?",
+                "13": "Quais são os teus valores como engenheiro?",
+                "14": "O que te diferencia de outros programadores?",
+                "15": "Preferes trabalhar:",
+                "16": "O que não gostas de fazer como programador?",
+                "17": "Onde queres estar profissionalmente em 5 anos?",
+                
+                // Seção 4: Formação & Educação
+                "18": "Formação académica (datas, instituições)?",
+                "19": "42 Luanda - Projetos mais importantes que fizeste?",
+                "19b": "O que a 42 te ensinou de diferente?",
+                "20": "Tens certificações?",
+                "21": "Cursos online relevantes?",
+                "22": "Autoestudo: o que aprendeste sozinho?",
+                
+                // Seção 5: Experiência Profissional
+                "23": "Já trabalhaste profissionalmente? Onde?",
+                "24": "Funções exercidas?",
+                "25": "Tecnologias usadas em cada experiência?",
+                "26": "Projetos mais desafiadores?",
+                "27": "Já lideraste alguém?",
+                "28": "Tens experiência em produção real (users, servidores, clientes)?",
+                "29": "O que aprendeste com erros?",
+                
+                // Seção 6: Projetos (30-39 por projeto)
+                "30": "Nome do projeto",
+                "31": "Problema que ele resolve",
+                "32": "Por que decidiste criá-lo?",
+                "33": "Tecnologias usadas",
+                "34": "Qual foi o maior desafio técnico?",
+                "35": "O que aprendeste com ele?",
+                "36": "Está em produção?",
+                "37": "Código público ou privado?",
+                "38": "Link (GitHub, demo, vídeo)?",
+                "39": "Se tivesses mais tempo, o que melhorarias?",
+                
+                // Seção 7: Tecnologias & Skills
+                "40": "Linguagens principais (ordem de domínio)",
+                "41": "Linguagens secundárias",
+                "42": "Sistemas operacionais dominados",
+                "43": "Cloud (quais?)",
+                "44": "DevOps (CI/CD, Docker, K8s, etc.)",
+                "45": "IA / ML: o que realmente sabes fazer?",
+                "46": "Bases de dados (SQL / NoSQL)",
+                "47": "Redes / sistemas / baixo nível",
+                "48": "O que estás a aprender agora?",
+                "49": "O que queres aprender a seguir?",
+                
+                // Seção 8: Open Source & Comunidade
+                "50": "Projetos open source que contribuiste?",
+                "51": "O que significa FOSS para ti?",
+                "52": "Já criaste projetos open source?",
+                "53": "Gostas de mentorar/ensinar?",
+                "54": "Participas de comunidades, eventos ou hackathons?",
+                
+                // Seção 9: Impacto Social & Visão
+                "55": "Que problemas em Angola gostarias de resolver com tecnologia?",
+                "56": "Tens alguma ideia de startup (mesmo que não esteja pronta)?",
+                "57": "Preferes impacto social ou retorno financeiro?",
+                "58": "Se tivesses financiamento hoje, o que criarias?",
+                
+                // Seção 10: Conteúdo & Marca Pessoal
+                "59": "Gostarias de ter um blog?",
+                "60": "Sobre o quê escreverias?",
+                "61": "Palestras? Talks?",
+                "62": "Idiomas do site:",
+                "63": "Queres mostrar tua história pessoal ou só técnica?",
+                
+                // Seção 11: Design & Estilo
+                "64": "Preferes:",
+                
+                // Seção 12: Contacto & Redes
+                "68": "Email profissional?",
+                "69": "GitHub",
+                "70": "LinkedIn",
+                "71": "Twitter / X",
+                "72": "Discord / Telegram"
+            };
+
+            const respostas = {
+                "secao_1_identidade_posicionamento": {},
+                "secao_2_objetivo_site": {},
+                "secao_3_sobre_ti": {},
+                "secao_4_formacao_educacao": {},
+                "secao_5_experiencia_profissional": {},
+                "secao_6_projetos": [],
+                "secao_7_tecnologias_skills": {},
+                "secao_8_opensource_comunidade": {},
+                "secao_9_impacto_visao": {},
+                "secao_10_conteudo_marca": {},
+                "secao_11_design_estilo": {},
+                "secao_12_contacto_redes": {}
+            };
+
+            // Processar campos normais e agrupar checkboxes
+            const checkboxGroups = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (key === 'definicao' || key === 'objetivo_site' || key === 'publico' || 
+                    key === 'idiomas' || key === 'estilo_design') {
+                    if (!checkboxGroups[key]) checkboxGroups[key] = [];
+                    checkboxGroups[key].push(value);
+                }
+            }
+
+            // Seção 1: Identidade & Posicionamento
+            respostas.secao_1_identidade_posicionamento = {
+                "pergunta_1": {
+                    "pergunta": perguntas["1"],
+                    "resposta": formData.get('nome_completo') || ""
+                },
+                "pergunta_2": {
+                    "pergunta": perguntas["2"],
+                    "resposta": formData.get('slogan') || ""
+                },
+                "pergunta_3": {
+                    "pergunta": perguntas["3"],
+                    "resposta": checkboxGroups['definicao'] || []
+                },
+                "pergunta_4": {
+                    "pergunta": perguntas["4"],
+                    "resposta": formData.get('quem_es') || ""
+                },
+                "pergunta_5": {
+                    "pergunta": perguntas["5"],
+                    "resposta": formData.get('problema_resolver') || ""
+                },
+                "pergunta_6": {
+                    "pergunta": perguntas["6"],
+                    "resposta": formData.get('tom') || ""
+                },
+                "pergunta_7": {
+                    "pergunta": perguntas["7"],
+                    "resposta": formData.get('tipo_site') || ""
+                }
+            };
+
+            // Seção 2: Objetivo do Site
+            respostas.secao_2_objetivo_site = {
+                "pergunta_8": {
+                    "pergunta": perguntas["8"],
+                    "resposta": checkboxGroups['objetivo_site'] || []
+                },
+                "pergunta_9": {
+                    "pergunta": perguntas["9"],
+                    "resposta": checkboxGroups['publico'] || []
+                },
+                "pergunta_10": {
+                    "pergunta": perguntas["10"],
+                    "resposta": formData.get('acao_desejada') || ""
+                }
+            };
+
+            // Seção 3: Sobre Ti
+            respostas.secao_3_sobre_ti = {
+                "pergunta_11": {
+                    "pergunta": perguntas["11"],
+                    "resposta": formData.get('inicio_interesse') || ""
+                },
+                "pergunta_12": {
+                    "pergunta": perguntas["12"],
+                    "resposta": formData.get('momento_decisao') || ""
+                },
+                "pergunta_13": {
+                    "pergunta": perguntas["13"],
+                    "resposta": formData.get('valores') || ""
+                },
+                "pergunta_14": {
+                    "pergunta": perguntas["14"],
+                    "resposta": formData.get('diferencial') || ""
+                },
+                "pergunta_15": {
+                    "pergunta": perguntas["15"],
+                    "resposta": formData.get('estilo_trabalho') || ""
+                },
+                "pergunta_16": {
+                    "pergunta": perguntas["16"],
+                    "resposta": formData.get('nao_gosta') || ""
+                },
+                "pergunta_17": {
+                    "pergunta": perguntas["17"],
+                    "resposta": formData.get('futuro_5anos') || ""
+                }
+            };
+
+            // Seção 4: Formação & Educação
+            respostas.secao_4_formacao_educacao = {
+                "pergunta_18": {
+                    "pergunta": perguntas["18"],
+                    "resposta": formData.get('formacao_academica') || ""
+                },
+                "pergunta_19": {
+                    "pergunta": perguntas["19"],
+                    "resposta": formData.get('projetos_42') || ""
+                },
+                "pergunta_19b": {
+                    "pergunta": perguntas["19b"],
+                    "resposta": formData.get('aprendizado_42') || ""
+                },
+                "pergunta_20": {
+                    "pergunta": perguntas["20"],
+                    "resposta": formData.get('certificacoes') || ""
+                },
+                "pergunta_21": {
+                    "pergunta": perguntas["21"],
+                    "resposta": formData.get('cursos_online') || ""
+                },
+                "pergunta_22": {
+                    "pergunta": perguntas["22"],
+                    "resposta": formData.get('autoestudo') || ""
+                }
+            };
+
+            // Seção 5: Experiência Profissional
+            respostas.secao_5_experiencia_profissional = {
+                "pergunta_23": {
+                    "pergunta": perguntas["23"],
+                    "resposta": formData.get('experiencia_profissional') || ""
+                },
+                "pergunta_24": {
+                    "pergunta": perguntas["24"],
+                    "resposta": formData.get('funcoes') || ""
+                },
+                "pergunta_25": {
+                    "pergunta": perguntas["25"],
+                    "resposta": formData.get('tecnologias_experiencia') || ""
+                },
+                "pergunta_26": {
+                    "pergunta": perguntas["26"],
+                    "resposta": formData.get('projetos_desafiadores') || ""
+                },
+                "pergunta_27": {
+                    "pergunta": perguntas["27"],
+                    "resposta": formData.get('lideranca') || ""
+                },
+                "pergunta_28": {
+                    "pergunta": perguntas["28"],
+                    "resposta": formData.get('producao_real') || ""
+                },
+                "pergunta_29": {
+                    "pergunta": perguntas["29"],
+                    "resposta": formData.get('aprendizado_erros') || ""
+                }
+            };
+
+            // Seção 6: Projetos
+            for (let i = 1; i <= projectCount; i++) {
+                const projeto = {
+                    "numero_projeto": i,
+                    "pergunta_30": {
+                        "pergunta": perguntas["30"],
+                        "resposta": formData.get(`projeto_${i}_nome`) || ""
+                    },
+                    "pergunta_31": {
+                        "pergunta": perguntas["31"],
+                        "resposta": formData.get(`projeto_${i}_problema`) || ""
+                    },
+                    "pergunta_32": {
+                        "pergunta": perguntas["32"],
+                        "resposta": formData.get(`projeto_${i}_motivo`) || ""
+                    },
+                    "pergunta_33": {
+                        "pergunta": perguntas["33"],
+                        "resposta": formData.get(`projeto_${i}_tecnologias`) || ""
+                    },
+                    "pergunta_34": {
+                        "pergunta": perguntas["34"],
+                        "resposta": formData.get(`projeto_${i}_desafio`) || ""
+                    },
+                    "pergunta_35": {
+                        "pergunta": perguntas["35"],
+                        "resposta": formData.get(`projeto_${i}_aprendizado`) || ""
+                    },
+                    "pergunta_36": {
+                        "pergunta": perguntas["36"],
+                        "resposta": formData.get(`projeto_${i}_producao`) || ""
+                    },
+                    "pergunta_37": {
+                        "pergunta": perguntas["37"],
+                        "resposta": formData.get(`projeto_${i}_codigo`) || ""
+                    },
+                    "pergunta_38": {
+                        "pergunta": perguntas["38"],
+                        "resposta": formData.get(`projeto_${i}_link`) || ""
+                    },
+                    "pergunta_39": {
+                        "pergunta": perguntas["39"],
+                        "resposta": formData.get(`projeto_${i}_melhorias`) || ""
+                    }
+                };
+                respostas.secao_6_projetos.push(projeto);
+            }
+
+            // Seção 7: Tecnologias & Skills
+            respostas.secao_7_tecnologias_skills = {
+                "pergunta_40": {
+                    "pergunta": perguntas["40"],
+                    "resposta": formData.get('linguagens_principais') || ""
+                },
+                "pergunta_41": {
+                    "pergunta": perguntas["41"],
+                    "resposta": formData.get('linguagens_secundarias') || ""
+                },
+                "pergunta_42": {
+                    "pergunta": perguntas["42"],
+                    "resposta": formData.get('sistemas_operacionais') || ""
+                },
+                "pergunta_43": {
+                    "pergunta": perguntas["43"],
+                    "resposta": formData.get('cloud') || ""
+                },
+                "pergunta_44": {
+                    "pergunta": perguntas["44"],
+                    "resposta": formData.get('devops') || ""
+                },
+                "pergunta_45": {
+                    "pergunta": perguntas["45"],
+                    "resposta": formData.get('ia_ml') || ""
+                },
+                "pergunta_46": {
+                    "pergunta": perguntas["46"],
+                    "resposta": formData.get('bases_dados') || ""
+                },
+                "pergunta_47": {
+                    "pergunta": perguntas["47"],
+                    "resposta": formData.get('redes_sistemas') || ""
+                },
+                "pergunta_48": {
+                    "pergunta": perguntas["48"],
+                    "resposta": formData.get('aprendendo_agora') || ""
+                },
+                "pergunta_49": {
+                    "pergunta": perguntas["49"],
+                    "resposta": formData.get('aprender_seguir') || ""
+                }
+            };
+
+            // Seção 8: Open Source & Comunidade
+            respostas.secao_8_opensource_comunidade = {
+                "pergunta_50": {
+                    "pergunta": perguntas["50"],
+                    "resposta": formData.get('opensource_contribuicoes') || ""
+                },
+                "pergunta_51": {
+                    "pergunta": perguntas["51"],
+                    "resposta": formData.get('significado_foss') || ""
+                },
+                "pergunta_52": {
+                    "pergunta": perguntas["52"],
+                    "resposta": formData.get('projetos_opensource') || ""
+                },
+                "pergunta_53": {
+                    "pergunta": perguntas["53"],
+                    "resposta": formData.get('mentoria') || ""
+                },
+                "pergunta_54": {
+                    "pergunta": perguntas["54"],
+                    "resposta": formData.get('comunidades') || ""
+                }
+            };
+
+            // Seção 9: Impacto Social & Visão
+            respostas.secao_9_impacto_visao = {
+                "pergunta_55": {
+                    "pergunta": perguntas["55"],
+                    "resposta": formData.get('problemas_angola') || ""
+                },
+                "pergunta_56": {
+                    "pergunta": perguntas["56"],
+                    "resposta": formData.get('ideia_startup') || ""
+                },
+                "pergunta_57": {
+                    "pergunta": perguntas["57"],
+                    "resposta": formData.get('preferencia') || ""
+                },
+                "pergunta_58": {
+                    "pergunta": perguntas["58"],
+                    "resposta": formData.get('com_financiamento') || ""
+                }
+            };
+
+            // Seção 10: Conteúdo & Marca Pessoal
+            respostas.secao_10_conteudo_marca = {
+                "pergunta_59": {
+                    "pergunta": perguntas["59"],
+                    "resposta": formData.get('blog') || ""
+                },
+                "pergunta_60": {
+                    "pergunta": perguntas["60"],
+                    "resposta": formData.get('temas_blog') || ""
+                },
+                "pergunta_61": {
+                    "pergunta": perguntas["61"],
+                    "resposta": formData.get('palestras') || ""
+                },
+                "pergunta_62": {
+                    "pergunta": perguntas["62"],
+                    "resposta": checkboxGroups['idiomas'] || []
+                },
+                "pergunta_63": {
+                    "pergunta": perguntas["63"],
+                    "resposta": formData.get('historia') || ""
+                }
+            };
+
+            // Seção 11: Design & Estilo
+            respostas.secao_11_design_estilo = {
+                "pergunta_64": {
+                    "pergunta": perguntas["64"],
+                    "resposta": checkboxGroups['estilo_design'] || []
+                }
+            };
+
+            // Seção 12: Contacto & Redes
+            respostas.secao_12_contacto_redes = {
+                "pergunta_68": {
+                    "pergunta": perguntas["68"],
+                    "resposta": formData.get('email') || ""
+                },
+                "pergunta_69": {
+                    "pergunta": perguntas["69"],
+                    "resposta": formData.get('github') || ""
+                },
+                "pergunta_70": {
+                    "pergunta": perguntas["70"],
+                    "resposta": formData.get('linkedin') || ""
+                },
+                "pergunta_71": {
+                    "pergunta": perguntas["71"],
+                    "resposta": formData.get('twitter') || ""
+                },
+                "pergunta_72": {
+                    "pergunta": perguntas["72"],
+                    "resposta": formData.get('discord_telegram') || ""
+                }
+            };
+
+            const dataFinal = {
+                "metadata": {
+                    "titulo": "Questionário de Portfolio Profissional",
+                    "data_preenchimento": new Date().toISOString(),
+                    "total_projetos": projectCount
+                },
+                "respostas": respostas
+            };
+
+            const jsonStr = JSON.stringify(dataFinal, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const nomeCompleto = formData.get('nome_completo');
+            const fileName = nomeCompleto ? 
+                `portfolio_${nomeCompleto.replace(/\s+/g, '_').toLowerCase()}` : 
+                'portfolio_dados';
+            a.download = `${fileName}_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const msg = document.getElementById('successMessage');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 3000);
+        }
+
+        function updateProgress() {
+            const form = document.getElementById('portfolioForm');
+            const allInputs = form.querySelectorAll('input[type="text"], input[type="email"], input[type="url"], textarea');
+            let filled = 0;
+
+            allInputs.forEach(input => {
+                if (input.value.trim() !== '') filled++;
+            });
+
+            const radioGroups = new Set();
+            form.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+                radioGroups.add(radio.name);
+            });
+
+            const checkboxGroups = new Set();
+            form.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                checkboxGroups.add(checkbox.name);
+            });
+
+            filled += radioGroups.size + checkboxGroups.size;
+
+            const totalRadioGroups = new Set();
+            form.querySelectorAll('input[type="radio"]').forEach(radio => {
+                totalRadioGroups.add(radio.name);
+            });
+
+            const totalCheckboxGroups = new Set();
+            form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                totalCheckboxGroups.add(checkbox.name);
+            });
+
+            const total = allInputs.length + totalRadioGroups.size + totalCheckboxGroups.size;
+            const percentage = Math.round((filled / total) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '%';
+        }
+
+        document.getElementById('portfolioForm').addEventListener('input', updateProgress);
+        document.getElementById('portfolioForm').addEventListener('change', updateProgress);
+
+        updateProgress();
+    </script>
+</body>
+</html>
